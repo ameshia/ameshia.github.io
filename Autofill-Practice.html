@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryland practice form | Ameshia Doll</title><link rel="stylesheet" href="pearl.css"></head><body class="Autofill-Practice">
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(0 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(45 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(90 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(135 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(180 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(225 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(270 25 25)"/><ellipse cx="25" cy="15" rx="6" ry="13" transform="rotate(315 25 25)"/><circle cx="25" cy="25" r="4" fill="#E6D4AC"/></svg>Ameshia Doll</a><nav aria-label="Main"><a href="index.html">Home</a><a href="my-story.html">My Story</a><a href="case-studies.html">Case Studies</a><a href="interactive-demos.html">Interactive Demos</a><a href="innovation.html">Innovation</a><a href="contact.html">Contact</a></nav></header>
+<main id="main" tabindex="-1"><div class="practice"><a href="innovation.html#autofill">← Ryland Autofill</a><h1>Ryland practice form</h1>
+<p>Use the sample button or a test profile in Ryland Autofill. Use fictional details only. Do not enter personal information. Try Alex Rivera, alex@example.com and 202-555-0142. Time manual entry, then clear the fields and repeat with Ryland using the same test profile. This page has no submit button.</p>
+<form onsubmit="return false">
+<label>First name<input name=firstName autocomplete=given-name></label>
+<label>Last name<input name=lastName autocomplete=family-name></label>
+<label>Email<input name=email type=email autocomplete=email></label>
+<label>Phone<input name=phone type=tel autocomplete=tel></label>
+<button type="button" id="fill">Simulate autofill</button><p role="status" id="status"></p><button type=reset>Clear fields</button></form></div></main>
+<footer><span>© 2026 Ameshia Doll. All rights reserved.</span><a href="#top">Back to top ↑</a><p>For personal viewing. Please request permission before reproducing or distributing original material.</p></footer><script>
+
+const form=document.querySelector('form'), note=document.getElementById('status')
+form.onreset=()=>note.textContent=''
+document.getElementById('fill').onclick=()=>{
+ let count=0
+ form.querySelectorAll('input').forEach((x,i)=>{if(!x.value){x.value=['Alex','Rivera','alex@example.com','202-555-0142'][i];count++}})
+ note.textContent=count+' filled · '+(4-count)+' kept. Review every field.'
+}
+
+</script></body></html>
