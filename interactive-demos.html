@@ -35,7 +35,7 @@
 <h3>Test a different plan</h3>
 <div class="simLive"><span id="liveImpact"></span><button id="returnPlan">See roadmap ↑</button></div>
 <div class="grid">
-<label>Nexus data dependency<select id="route"><option>Wait for the platform API</option><option>Use a certified snapshot (+2 workdays)</option></select></label>
+<label>Team B data dependency<select id="route"><option>Wait for the platform API</option><option>Use a certified snapshot (+2 workdays)</option></select></label>
 <label>Scope across all teams <span id="scopeValue"></span><input type="range" id="demand" min="80" max="130" step="5" value="100"></label></div>
 <p>Snapshot work can start immediately. The customer launch still needs the live API through the digital team.</p>
 <h4>Risk register · Blockers</h4><div id="issues" class="grid"></div>
@@ -85,10 +85,10 @@ function businessDate(offset){
 function formatDate(date){
  return new Date(date).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
 }
-const teamNames=['Atlas','Nexus','Orion','Horizon','Orion','Horizon']
+const teamNames=['Team A','Team B','Team C','Team D','Team C','Team D']
 const roles=['Platform','Data','Digital','Operations','Reporting','QA']
 const teams=roles.map((r,i)=>teamNames[i]+' · '+r)
-const colors={Atlas:'#dce9d9',Nexus:'#f9dcc5',Orion:'#faf0b9',Horizon:'#efd4d9'}
+const colors={'Team A':'#dce9d9','Team B':'#f9dcc5','Team C':'#faf0b9','Team D':'#efd4d9'}
 const pastel=i=>colors[teamNames[i]]
 const badge=i=>'<span class="teamBadge" style="background:'+pastel(i)+'">'+teamNames[i]+'</span>'
 const handoffs={'01':'API schema','02':'Checkout API','03':'Intake endpoint','14':'Reporting feed','15':'Test dataset','25':'Checkout build'}
@@ -151,8 +151,8 @@ const goals=[
  {id:3,name:'Intake automation',goal:'Operating efficiency',target:22,value:450}
 ]
 const blocks=[
- {id:0,title:'API contract approval',owner:'Atlas platform lead',since:'2026-03-28',cause:'The platform and consumer teams have not agreed on the API version.',action:'Convene the API owners to sign off the version and publish a compatibility test.',days:5,severity:'Critical'},
- {id:1,title:'Data mapping mismatch',owner:'Nexus data steward',since:'2026-03-31',cause:'The source and reporting systems use different account identifiers.',action:'Approve a shared identifier map and rerun reconciliation.',days:4,severity:'High'}
+ {id:0,title:'API contract approval',owner:'Team A platform lead',since:'2026-03-28',cause:'The platform and consumer teams have not agreed on the API version.',action:'Convene the API owners to sign off the version and publish a compatibility test.',days:5,severity:'Critical'},
+ {id:1,title:'Data mapping mismatch',owner:'Team B data steward',since:'2026-03-31',cause:'The source and reporting systems use different account identifiers.',action:'Approve a shared identifier map and rerun reconciliation.',days:4,severity:'High'}
 ]
 const initial=()=>({capacity:[100,100,100,100,100,80],resolved:[false,false],snapshot:false,scope:100})
 const dollars=k=>k>=1000?'$'+Number((k/1000).toFixed(3))+'M':'$'+Math.round(k)+'k'
@@ -176,7 +176,7 @@ function sample(s){
  const [j,saving,days,v]=action,candidate=JSON.parse(JSON.stringify(s))
  let label
  if(j<6){candidate.capacity[j]=v;label='Try '+teams[j]+' at '+v+'% capacity'}
- else if(j===6){candidate.snapshot=true;label='Validate a certified snapshot with Nexus'}
+ else if(j===6){candidate.snapshot=true;label='Validate a certified snapshot with Team B'}
  else{candidate.resolved[j-7]=true;label='Resolve the '+blocks[j-7].title.toLowerCase()+' issue'}
  rec={label,candidate,saving,days}
  }
